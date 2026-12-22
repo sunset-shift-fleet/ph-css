@@ -140,8 +140,8 @@ public final class CSSVisitor
     {
       // for all declarations
       for (final ICSSPageRuleMember aMember : aPageRule.getAllMembers ())
-        if (aMember instanceof CSSDeclaration)
-          aVisitor.onDeclaration ((CSSDeclaration) aMember);
+        if (aMember instanceof CSSDeclaration declaration)
+          aVisitor.onDeclaration (declaration);
         else
         {
           final CSSPageMarginBlock aPageMarginBlock = (CSSPageMarginBlock) aMember;
@@ -311,44 +311,44 @@ public final class CSSVisitor
    */
   public static void visitTopLevelRule (@Nonnull final ICSSTopLevelRule aTopLevelRule, @Nonnull final ICSSVisitor aVisitor)
   {
-    if (aTopLevelRule instanceof CSSStyleRule)
+    if (aTopLevelRule instanceof CSSStyleRule rule7)
     {
-      visitStyleRule ((CSSStyleRule) aTopLevelRule, aVisitor);
+      visitStyleRule (rule7, aVisitor);
     }
     else
-      if (aTopLevelRule instanceof CSSPageRule)
+      if (aTopLevelRule instanceof CSSPageRule rule6)
       {
-        visitPageRule ((CSSPageRule) aTopLevelRule, aVisitor);
+        visitPageRule (rule6, aVisitor);
       }
       else
-        if (aTopLevelRule instanceof CSSFontFaceRule)
+        if (aTopLevelRule instanceof CSSFontFaceRule rule5)
         {
-          visitFontFaceRule ((CSSFontFaceRule) aTopLevelRule, aVisitor);
+          visitFontFaceRule (rule5, aVisitor);
         }
         else
-          if (aTopLevelRule instanceof CSSMediaRule)
+          if (aTopLevelRule instanceof CSSMediaRule rule4)
           {
-            visitMediaRule ((CSSMediaRule) aTopLevelRule, aVisitor);
+            visitMediaRule (rule4, aVisitor);
           }
           else
-            if (aTopLevelRule instanceof CSSKeyframesRule)
+            if (aTopLevelRule instanceof CSSKeyframesRule rule3)
             {
-              visitKeyframesRule ((CSSKeyframesRule) aTopLevelRule, aVisitor);
+              visitKeyframesRule (rule3, aVisitor);
             }
             else
-              if (aTopLevelRule instanceof CSSViewportRule)
+              if (aTopLevelRule instanceof CSSViewportRule rule2)
               {
-                visitViewportRule ((CSSViewportRule) aTopLevelRule, aVisitor);
+                visitViewportRule (rule2, aVisitor);
               }
               else
-                if (aTopLevelRule instanceof CSSSupportsRule)
+                if (aTopLevelRule instanceof CSSSupportsRule rule1)
                 {
-                  visitSupportsRule ((CSSSupportsRule) aTopLevelRule, aVisitor);
+                  visitSupportsRule (rule1, aVisitor);
                 }
                 else
-                  if (aTopLevelRule instanceof CSSUnknownRule)
+                  if (aTopLevelRule instanceof CSSUnknownRule rule)
                   {
-                    visitUnknownRule ((CSSUnknownRule) aTopLevelRule, aVisitor);
+                    visitUnknownRule (rule, aVisitor);
                   }
                   else
                     throw new IllegalStateException ("Top level rule " + aTopLevelRule + " is unsupported!");
