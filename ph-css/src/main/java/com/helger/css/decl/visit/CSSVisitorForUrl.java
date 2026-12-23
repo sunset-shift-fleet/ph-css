@@ -77,29 +77,25 @@ public class CSSVisitorForUrl implements ICSSVisitor
                                           @Nonnull final CSSDeclaration aDeclaration,
                                           @Nonnull final ICSSExpressionMathMember aMathMember)
   {
-    if (aMathMember instanceof CSSExpressionMemberFunction)
+    if (aMathMember instanceof CSSExpressionMemberFunction aRealMathMember)
     {
-      final CSSExpressionMemberFunction aRealMathMember = (CSSExpressionMemberFunction) aMathMember;
       _recursiveCheckExpression (aTopLevelRule, aDeclaration, aRealMathMember.getExpression ());
     }
     else
-      if (aMathMember instanceof CSSExpressionMemberMath)
+      if (aMathMember instanceof CSSExpressionMemberMath aRealMathMember)
       {
-        final CSSExpressionMemberMath aRealMathMember = (CSSExpressionMemberMath) aMathMember;
         for (final ICSSExpressionMathMember aChild : aRealMathMember.getAllMembers ())
           _recursiveCheckMathMember (aTopLevelRule, aDeclaration, aChild);
       }
       else
-        if (aMathMember instanceof CSSExpressionMemberMathProduct)
+        if (aMathMember instanceof CSSExpressionMemberMathProduct aRealMathMember)
         {
-          final CSSExpressionMemberMathProduct aRealMathMember = (CSSExpressionMemberMathProduct) aMathMember;
           for (final ICSSExpressionMathMember aChild : aRealMathMember.getAllMembers ())
             _recursiveCheckMathMember (aTopLevelRule, aDeclaration, aChild);
         }
         else
-          if (aMathMember instanceof CSSExpressionMemberMathUnitProduct)
+          if (aMathMember instanceof CSSExpressionMemberMathUnitProduct aRealMathMember)
           {
-            final CSSExpressionMemberMathUnitProduct aRealMathMember = (CSSExpressionMemberMathUnitProduct) aMathMember;
             _recursiveCheckMathMember (aTopLevelRule, aDeclaration, aRealMathMember.getProduct ());
           }
   }
@@ -111,24 +107,19 @@ public class CSSVisitorForUrl implements ICSSVisitor
     if (aExpr != null)
       for (final ICSSExpressionMember aMember : aExpr.getAllMembers ())
       {
-        if (aMember instanceof CSSExpressionMemberFunction)
+        if (aMember instanceof CSSExpressionMemberFunction aExprMember)
         {
-          // Recursive
-          final CSSExpressionMemberFunction aExprMember = (CSSExpressionMemberFunction) aMember;
           _recursiveCheckExpression (aTopLevelRule, aDeclaration, aExprMember.getExpression ());
         }
         else
-          if (aMember instanceof CSSExpressionMemberMath)
+          if (aMember instanceof CSSExpressionMemberMath aExprMember)
           {
-            // Recursive
-            final CSSExpressionMemberMath aExprMember = (CSSExpressionMemberMath) aMember;
             for (final ICSSExpressionMathMember aMathMember : aExprMember.getAllMembers ())
               _recursiveCheckMathMember (aTopLevelRule, aDeclaration, aMathMember);
           }
           else
-            if (aMember instanceof CSSExpressionMemberTermURI)
+            if (aMember instanceof CSSExpressionMemberTermURI aExprTerm)
             {
-              final CSSExpressionMemberTermURI aExprTerm = (CSSExpressionMemberTermURI) aMember;
               m_aVisitor.onUrlDeclaration (aTopLevelRule, aDeclaration, aExprTerm);
             }
       }
